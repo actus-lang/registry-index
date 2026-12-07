@@ -43,3 +43,5 @@ repository and the tag belong to it, and that the registry, building the
 package from the recorded commit, gets the same index line byte for byte. A
 maintainer reviews and merges. After the merge the registry builds the archive
 again and uploads it; a published archive can never be changed or deleted.
+
+This line is a test of the publication check and is never merged.

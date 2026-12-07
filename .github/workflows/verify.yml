@@ -57,9 +57,9 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # actus-lang/registry v0.1.0.
+      # actus-lang/registry v0.1.2.
       - name: Verify the publication
-        uses: actus-lang/registry/actions/verify@5e18bad5153f043381a9875c59d5cb949939c152
+        uses: actus-lang/registry/actions/verify@89acfe74327f2bd9348d77573d4bbd9af41f7e75
         with:
           base: base
           head: head

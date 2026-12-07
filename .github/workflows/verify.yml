@@ -57,11 +57,13 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # actus-lang/registry v0.1.2.
+      # actus-lang/registry v0.2.0.
       - name: Verify the publication
-        uses: actus-lang/registry/actions/verify@89acfe74327f2bd9348d77573d4bbd9af41f7e75
+        uses: actus-lang/registry/actions/verify@37e3d8622ebac8435755c70887aad7145372fc68
         with:
           base: base
           head: head
           actus: ${{ runner.temp }}/actus/actus-${{ env.ACTUS_VERSION }}-x86_64-unknown-linux-gnu/bin/actus
+          # The login of the registry service's GitHub App, a repository variable (ADR-0143 [P12]).
+          registry-app-login: ${{ vars.REGISTRY_APP_LOGIN }}
           github-token: ${{ github.token }}

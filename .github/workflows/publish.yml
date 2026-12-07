@@ -53,9 +53,9 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # actus-lang/registry v0.1.2.
+      # actus-lang/registry v0.2.0.
       - name: Rebuild the new versions
-        uses: actus-lang/registry/actions/rebuild@89acfe74327f2bd9348d77573d4bbd9af41f7e75
+        uses: actus-lang/registry/actions/rebuild@37e3d8622ebac8435755c70887aad7145372fc68
         with:
           before: before
           after: after
@@ -94,11 +94,11 @@ jobs:
         with:
           name: archives
           path: ${{ runner.temp }}/archives
-      # actus-lang/registry v0.1.2, the same commit as in the rebuild job. One pair of secrets
+      # actus-lang/registry v0.2.0, the same commit as in the rebuild job. One pair of secrets
       # for each store of stores.json: REGISTRY_STORE_<NAME>_ACCESS_KEY_ID and _SECRET_ACCESS_KEY,
       # with the store name in capital letters and hyphens as underscores.
       - name: Upload to the stores
-        uses: actus-lang/registry/actions/upload@89acfe74327f2bd9348d77573d4bbd9af41f7e75
+        uses: actus-lang/registry/actions/upload@37e3d8622ebac8435755c70887aad7145372fc68
         with:
           before: before
           after: after

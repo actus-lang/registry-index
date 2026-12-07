@@ -25,8 +25,8 @@ concurrency:
 env:
   # The registry compiler, pinned in this one place (ADR-0142 [O15]); it must be the value of
   # "compiler" in config.json. Move both together to a later release.
-  ACTUS_VERSION: "0.5.1"
-  ACTUS_SHA256: "4223f1ad1879626f28b890e999fbdb68058a84fd4f37e9fec9e15ba04825229b"
+  ACTUS_VERSION: "0.6.0"
+  ACTUS_SHA256: "11a699e9e4a5719ae94f25e773518278387545d3a46b1b799edaef85f3f348d0"
 
 jobs:
   verify:
@@ -57,9 +57,9 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # actus-lang/registry v0.2.0.
+      # actus-lang/registry v0.3.0.
       - name: Verify the publication
-        uses: actus-lang/registry/actions/verify@37e3d8622ebac8435755c70887aad7145372fc68
+        uses: actus-lang/registry/actions/verify@8962e5f189bede9a9e03e730ece7fa43703142ce
         with:
           base: base
           head: head

@@ -33,10 +33,10 @@ jobs:
           ref: main
           path: index
           persist-credentials: false
-      # actus-lang/registry v0.1.2.
+      # actus-lang/registry v0.2.0.
       # Add one pair of secrets for each store that can be a source or a target.
       - name: Copy the archives
-        uses: actus-lang/registry/actions/copy@89acfe74327f2bd9348d77573d4bbd9af41f7e75
+        uses: actus-lang/registry/actions/copy@37e3d8622ebac8435755c70887aad7145372fc68
         with:
           index: index
           source: ${{ inputs.source }}

@@ -53,9 +53,9 @@ jobs:
             "https://github.com/actus-lang/actus/releases/download/v${ACTUS_VERSION}/$name.tar.xz"
           echo "${ACTUS_SHA256}  $name.tar.xz" | sha256sum -c -
           tar -xJf "$name.tar.xz" -C "$RUNNER_TEMP/actus"
-      # actus-lang/registry v0.3.0.
+      # actus-lang/registry v0.4.0.
       - name: Rebuild the new versions
-        uses: actus-lang/registry/actions/rebuild@8962e5f189bede9a9e03e730ece7fa43703142ce
+        uses: actus-lang/registry/actions/rebuild@5483158cea585d8c20e62e51acaf2748dc025f1a
         with:
           before: before
           after: after
@@ -94,15 +94,25 @@ jobs:
         with:
           name: archives
           path: ${{ runner.temp }}/archives
-      # actus-lang/registry v0.3.0, the same commit as in the rebuild job. One pair of secrets
+      # actus-lang/registry v0.4.0, the same commit as in the rebuild job. One pair of secrets
       # for each store of stores.json: REGISTRY_STORE_<NAME>_ACCESS_KEY_ID and _SECRET_ACCESS_KEY,
       # with the store name in capital letters and hyphens as underscores.
       - name: Upload to the stores
-        uses: actus-lang/registry/actions/upload@8962e5f189bede9a9e03e730ece7fa43703142ce
+        uses: actus-lang/registry/actions/upload@5483158cea585d8c20e62e51acaf2748dc025f1a
         with:
           before: before
           after: after
           archives: ${{ runner.temp }}/archives
+        env:
+          REGISTRY_STORE_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          REGISTRY_STORE_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      # The catalog (ADR-0144 [S2]): search.json, built from index/ and provenance/ of the merged
+      # index. It runs after the upload step, with the same keys, and also after a yank (ADR-0145
+      # [Y4]), which uploads no archive. actus-lang/registry v0.4.0.
+      - name: Write the package catalog
+        uses: actus-lang/registry/actions/catalog@5483158cea585d8c20e62e51acaf2748dc025f1a
+        with:
+          after: after
         env:
           REGISTRY_STORE_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           REGISTRY_STORE_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
